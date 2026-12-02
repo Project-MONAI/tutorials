@@ -28,10 +28,13 @@
     },
     "autoencoder_train": {
         "batch_size": 26,
-        "patch_size": [240,240],
-        "lr": 5e-5,
+        "patch_size": [
+            240,
+            240
+        ],
+        "lr": 5e-05,
         "perceptual_weight": 1.0,
-        "kl_weight": 1e-6,
+        "kl_weight": 1e-06,
         "recon_loss": "l1",
         "max_epochs": 1000,
         "val_interval": 1
@@ -41,18 +44,38 @@
         "spatial_dims": "@spatial_dims",
         "in_channels": "@latent_channels",
         "out_channels": "@latent_channels",
-        "channels":[32, 64, 128, 256],
-        "attention_levels":[false, true, true, true],
-        "num_head_channels":[0, 32, 32, 32],
+        "channels": [
+            32,
+            64,
+            128,
+            256
+        ],
+        "attention_levels": [
+            false,
+            true,
+            true,
+            true
+        ],
+        "num_head_channels": [
+            0,
+            32,
+            32,
+            32
+        ],
         "num_res_blocks": 2
     },
     "diffusion_train": {
         "batch_size": 80,
-        "patch_size": [256,256],
-        "lr": 1e-5,
+        "patch_size": [
+            256,
+            256
+        ],
+        "lr": 1e-05,
         "max_epochs": 1500,
         "val_interval": 2,
-        "lr_scheduler_milestones": [1000]
+        "lr_scheduler_milestones": [
+            1000
+        ]
     },
     "NoiseScheduler": {
         "num_train_timesteps": 1000,

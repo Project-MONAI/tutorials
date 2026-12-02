@@ -1,6 +1,10 @@
 {
     "channel": 0,
-    "spacing": [1.1, 1.1, 1.1],
+    "spacing": [
+        1.1,
+        1.1,
+        1.1
+    ],
     "spatial_dims": 3,
     "image_channels": 1,
     "latent_channels": 8,
@@ -28,10 +32,14 @@
     },
     "autoencoder_train": {
         "batch_size": 2,
-        "patch_size": [112,128,80],
-        "lr": 1e-5,
+        "patch_size": [
+            112,
+            128,
+            80
+        ],
+        "lr": 1e-05,
         "perceptual_weight": 0.001,
-        "kl_weight": 1e-7,
+        "kl_weight": 1e-07,
         "recon_loss": "l1",
         "max_epochs": 1000,
         "val_interval": 10
@@ -41,15 +49,31 @@
         "spatial_dims": "@spatial_dims",
         "in_channels": "@latent_channels",
         "out_channels": "@latent_channels",
-        "channels":[256, 256, 512],
-        "attention_levels":[false, true, true],
-        "num_head_channels":[0, 64, 64],
+        "channels": [
+            256,
+            256,
+            512
+        ],
+        "attention_levels": [
+            false,
+            true,
+            true
+        ],
+        "num_head_channels": [
+            0,
+            64,
+            64
+        ],
         "num_res_blocks": 2
     },
     "diffusion_train": {
         "batch_size": 3,
-        "patch_size": [144,176,112],
-        "lr": 1e-5,
+        "patch_size": [
+            144,
+            176,
+            112
+        ],
+        "lr": 1e-05,
         "max_epochs": 10000,
         "val_interval": 2
     },

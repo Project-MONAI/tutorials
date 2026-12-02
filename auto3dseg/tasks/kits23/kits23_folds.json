@@ -1,6 +1,6 @@
 {
     "testing": [
-       {
+        {
             "image": "dataset/case_00004/imaging.nii.gz",
             "label": "dataset/case_00004/segmentation.nii.gz",
             "fold": 0

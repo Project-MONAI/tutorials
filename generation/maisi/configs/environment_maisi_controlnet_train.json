@@ -6,6 +6,10 @@
     "trained_diffusion_path": "./models/diff_unet_3d_rflow-ct.pt",
     "trained_controlnet_path": "./models/controlnet_3d_rflow-ct_current.pt",
     "exp_name": "controlnet_kits_finetune",
-    "data_base_dir": ["./datasets/C4KC-KiTS_subset"],
-    "json_data_list": ["./datasets/C4KC-KiTS_subset.json"]
+    "data_base_dir": [
+        "./datasets/C4KC-KiTS_subset"
+    ],
+    "json_data_list": [
+        "./datasets/C4KC-KiTS_subset.json"
+    ]
 }

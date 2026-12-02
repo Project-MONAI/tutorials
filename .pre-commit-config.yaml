@@ -18,27 +18,24 @@ repos:
       - id: check-executables-have-shebangs
       - id: check-toml
       - id: check-case-conflict
+      - id: check-illegal-windows-names
       - id: check-added-large-files
         args: ['--maxkb=1024']
       - id: detect-private-key
+      - id: forbid-new-submodules
+      - id: mixed-line-ending
 
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: "25.9.0"
+    rev: 26.10.0  # Black version, keep synced with MONAI requirements
     hooks:
       - id: black
       - id: black-jupyter
-
-  #- repo: https://github.com/executablebooks/mdformat
-  #  rev: 0.7.8
-  #  hooks:
-  #    - id: mdformat
-  #      additional_dependencies:
-  #        - mdformat-gfm
-  #        - mdformat_frontmatter
-  #      exclude: CHANGELOG.md
-
-  # - repo: https://github.com/PyCQA/flake8
-  #   rev: 3.9.2
-  #   hooks:
-  #     - id: flake8
-  #       name: Check PEP8
+      
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.0
+    hooks:
+      - id: ruff-check
+        args: [--fix, --unsafe-fixes]
+        types_or: [python, pyi, jupyter]
+      - id: ruff-format
+        types_or: [python, pyi, jupyter]

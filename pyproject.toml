@@ -40,7 +40,6 @@ line-length = 120
 select = ["E", "F", "W", "N"]
 ignore = ["E203", "N812"]
 fixable = ["ALL"]
-unsafe-fixes = true
 
 [tool.ruff.format]
 line-ending = "auto"

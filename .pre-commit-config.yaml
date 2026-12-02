@@ -33,11 +33,12 @@ repos:
       - id: black
       - id: black-jupyter
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.0
-    hooks:
-      - id: ruff-check
-        args: [--fix, --unsafe-fixes]
-        types_or: [python, pyi, jupyter]
-      - id: ruff-format
-        types_or: [python, pyi, jupyter]
+  # TODO: re-enable in future to replace flake8/pep8 checks with only ruff
+  # - repo: https://github.com/astral-sh/ruff-pre-commit
+  #   rev: v0.14.0
+  #   hooks:
+  #     - id: ruff-check
+  #       args: [--fix, --unsafe-fixes]
+  #       types_or: [python, pyi, jupyter]
+  #     - id: ruff-format
+  #       types_or: [python, pyi, jupyter]

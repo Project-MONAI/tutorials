@@ -385,6 +385,9 @@ class MONAILabelClientError(Exception):
         self.response = response
 
 
+MONAILabelClientException = MONAILabelClientError
+
+
 class MONAILabelUtils:
     @staticmethod
     def http_method(method, server_url, selector, body=None):

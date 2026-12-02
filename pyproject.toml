@@ -23,3 +23,15 @@ exclude = '''
   | monai/_version.py
 )
 '''
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "N"]
+ignore = ["E203", "W503", "N812"]
+fixable = ["ALL"]
+unsafe-fixes = true
+
+[tool.ruff.format]
+line-ending = "auto"

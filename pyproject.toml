@@ -38,7 +38,16 @@ line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "N"]
-ignore = ["E203", "N812"]
+ignore = [
+  "E203",  # whitespace before ':' (pycodestyle)
+  "N812",  # lowercase imported as non lowercase (pep8-naming)
+  "E501",  # line too long, ignored for now since notebooks wrap text and line length isn't normally a concern
+  "N801",  # class name case
+  "N802",  # function name case
+  "N806",  # variable case
+  "N817",  # import case
+  "E741"   # Ambiguous variable name
+]
 fixable = ["ALL"]
 
 [tool.ruff.format]

@@ -41,7 +41,7 @@ class Dataset(torch.utils.data.Dataset):
                 EnsureChannelFirst(channel_dim="no_channel"),
                 Resize((299, 299)),
             ] + shuffle(transforms)
-            self.transform = Compose(transpose_list)
+            self.transform = Compose(transform_list)
         else:
             self.transform = Compose(
                 [LoadImage(image_only=True), EnsureChannelFirst(channel_dim="no_channel"), Resize((299, 299))]

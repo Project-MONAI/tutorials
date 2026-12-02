@@ -21,8 +21,6 @@ import torch
 from torch.optim import Adam
 from torch.utils.tensorboard import SummaryWriter
 
-torch.backends.cudnn.benchmark = True
-
 import nvtx
 
 from monai.apps import download_and_extract
@@ -50,6 +48,8 @@ from monai.transforms import (
 )
 from monai.utils import set_determinism
 from monai.utils.nvtx import Range
+
+torch.backends.cudnn.benchmark = True
 
 # set directories
 random.seed(0)

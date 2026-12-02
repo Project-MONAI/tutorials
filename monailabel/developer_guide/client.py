@@ -72,7 +72,7 @@ class MONAILabelClient:
         selector = "/info/"
         status, response, _ = MONAILabelUtils.http_method("GET", self._server_url, selector)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR, f"Status: {status}; Response: {response}", status, response
             )
 
@@ -92,7 +92,7 @@ class MONAILabelClient:
         selector = f"/activelearning/{MONAILabelUtils.urllib_quote_plus(strategy)}"
         status, response, _ = MONAILabelUtils.http_method("POST", self._server_url, selector, params)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR, f"Status: {status}; Response: {response}", status, response
             )
 
@@ -113,7 +113,7 @@ class MONAILabelClient:
 
         status, response, _ = MONAILabelUtils.http_upload("PUT", self._server_url, selector, params, [image_in])
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR, f"Status: {status}; Response: {response}", status, response
             )
 
@@ -131,7 +131,7 @@ class MONAILabelClient:
         selector = f"/session/{MONAILabelUtils.urllib_quote_plus(session_id)}"
         status, response, _ = MONAILabelUtils.http_method("GET", self._server_url, selector)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR, f"Status: {status}; Response: {response}", status, response
             )
 
@@ -149,7 +149,7 @@ class MONAILabelClient:
         selector = f"/session/{MONAILabelUtils.urllib_quote_plus(session_id)}"
         status, response, _ = MONAILabelUtils.http_method("DELETE", self._server_url, selector)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR, f"Status: {status}; Response: {response}", status, response
             )
 
@@ -174,7 +174,7 @@ class MONAILabelClient:
 
         status, response, _ = MONAILabelUtils.http_multipart("PUT", self._server_url, selector, fields, files)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR,
                 f"Status: {status}; Response: {response}",
             )
@@ -205,7 +205,7 @@ class MONAILabelClient:
 
         status, response, _ = MONAILabelUtils.http_multipart("PUT", self._server_url, selector, fields, files)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR,
                 f"Status: {status}; Response: {response}",
             )
@@ -240,7 +240,7 @@ class MONAILabelClient:
 
         status, form, files = MONAILabelUtils.http_multipart("POST", self._server_url, selector, fields, files)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR,
                 f"Status: {status}; Response: {form}",
             )
@@ -275,7 +275,7 @@ class MONAILabelClient:
         body = self._update_client_id(body if body else {})
         status, form, _ = MONAILabelUtils.http_method("POST", self._server_url, selector, body)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR,
                 f"Status: {status}; Response: {form}",
             )
@@ -298,7 +298,7 @@ class MONAILabelClient:
 
         status, response, _ = MONAILabelUtils.http_method("POST", self._server_url, selector, params)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR,
                 f"Status: {status}; Response: {response}",
             )
@@ -316,7 +316,7 @@ class MONAILabelClient:
         selector = "/train/"
         status, response, _ = MONAILabelUtils.http_method("DELETE", self._server_url, selector)
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR,
                 f"Status: {status}; Response: {response}",
             )
@@ -340,7 +340,7 @@ class MONAILabelClient:
             return status == 200
 
         if status != 200:
-            raise MONAILabelClientException(
+            raise MONAILabelClientError(
                 MONAILabelError.SERVER_ERROR,
                 f"Status: {status}; Response: {response}",
             )
@@ -365,7 +365,7 @@ class MONAILabelError:
     UNKNOWN = 3
 
 
-class MONAILabelClientException(Exception):
+class MONAILabelClientError(Exception):
     """
     MONAILabel Client Exception
     """

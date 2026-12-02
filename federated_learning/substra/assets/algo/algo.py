@@ -14,7 +14,7 @@ import torch
 
 import monai
 from monai.inferers import sliding_window_inference
-from monai.transforms import Activations, AsDiscrete
+from monai.transforms import Activations, AsDiscrete, Compose
 
 
 class MonaiAlgo(tools.algo.Algo):
@@ -71,7 +71,7 @@ class MonaiAlgo(tools.algo.Algo):
                 roi_size = (96, 96, 96)
                 sw_batch_size = 4
                 outputs = sliding_window_inference(inputs, roi_size, sw_batch_size, model)
-                outputs = post_trans(outputs)
+                outputs = self.post_trans(outputs)
                 y_pred.append((outputs, metadata))
         return y_pred
 

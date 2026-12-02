@@ -76,7 +76,7 @@ def read_prediction(filename, gt, model_name):
             == len(result[site]["patient_ids"])
         )
         assert len(np.unique(result[site]["gt_labels_bin"])) == 2, (
-            f"Expected two kinds of binary labels but got " f"unique labels {np.unique(result[site]['gt_labels_bin'])}"
+            f"Expected two kinds of binary labels but got unique labels {np.unique(result[site]['gt_labels_bin'])}"
         )
     return result
 
@@ -130,7 +130,7 @@ def evaluate(site_result):
     return metrics
 
 
-def merge_patients(site_result):
+def do_merge_patients(site_result):
     merged_results = {}
     for k in site_result.keys():
         merged_results[k] = []
@@ -179,7 +179,7 @@ def compute_metrics(args):
     metrics = {}
     for s in site_names:
         if merge_patients:
-            pred_result[s] = merge_patients(pred_result[s])
+            pred_result[s] = do_merge_patients(pred_result[s])
 
         print(f"==={s}===")
         if not overall_pred_result:
@@ -207,7 +207,7 @@ def main():
     parser.add_argument("--model_name", type=str, default="SRV_best_FL_global_model.pt")
     args = parser.parse_args()
 
-    metrics = compute_metrics(args)
+    compute_metrics(args)
 
     # print(f"Evaluation metrics for {args.model_name} on {args.test_name}:")
     # print(metrics)

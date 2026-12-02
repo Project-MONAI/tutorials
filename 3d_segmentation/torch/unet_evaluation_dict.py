@@ -22,6 +22,7 @@ from torch.utils.data import DataLoader
 
 import monai
 from monai.data import create_test_image_3d, list_data_collate, decollate_batch
+from monai.engines import get_devices_spec
 from monai.inferers import sliding_window_inference
 from monai.metrics import DiceMetric
 from monai.networks.nets import UNet

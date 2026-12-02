@@ -12,8 +12,10 @@
 # limitations under the License.
 
 import argparse
+import csv
 import json
 import monai
+import nibabel as nib
 import numpy as np
 import os
 
@@ -46,15 +48,13 @@ def main():
         default="",
         help="image data root",
     )
-    (
-        parser.add_argument(
-            "--input_box_mode",
-            action="store",
-            type=str,
-            required=True,
-            help="input box coordinate mode",
-        ),
-    )
+    parser.add_argument(
+        "--input_box_mode",
+        action="store",
+        type=str,
+        required=True,
+        help="input box coordinate mode",
+    ),
     parser.add_argument(
         "--input_dataset_json",
         action="store",

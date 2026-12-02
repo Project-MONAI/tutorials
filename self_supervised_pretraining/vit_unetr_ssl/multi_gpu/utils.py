@@ -48,7 +48,7 @@ def save_checkpoint(args, epoch, model, max_accuracy, optimizer, best_model=Fals
     }
 
     if best_model:
-        save_path = os.path.join(args.output, "ckpt_best.pth")
+        save_path = os.path.join(args.output, f"ckpt_best.pth")
     else:
         save_path = os.path.join(args.output, f"ckpt_epoch_{epoch}.pth")
     torch.save(save_state, save_path)

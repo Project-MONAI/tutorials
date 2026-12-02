@@ -90,12 +90,12 @@ for file in report_files:
         i = 0
         for elem in node.iter():
             if elem.attrib["Label"] == "FINDINGS":
-                if elem.text is None:
+                if elem.text == None:
                     report = "FINDINGS : "
                 else:
                     report = "FINDINGS : " + elem.text
             elif elem.attrib["Label"] == "IMPRESSION":
-                if elem.text is None:
+                if elem.text == None:
                     report = report + " IMPRESSION : "
                 else:
                     report = report + " IMPRESSION : " + elem.text

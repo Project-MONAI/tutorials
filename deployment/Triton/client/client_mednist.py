@@ -37,6 +37,7 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 from tritonclient.utils import *
+import tritonclient.grpc as grpcclient
 import tritonclient.http as httpclient
 
 import argparse
@@ -48,6 +49,7 @@ from uuid import uuid4
 import glob
 
 from monai.apps.utils import download_and_extract
+from monai.utils.type_conversion import convert_to_numpy
 
 MEDNIST_CLASSES = ["AbdomenCT", "BreastMRI", "CXR", "ChestCT", "Hand", "HeadCT"]
 

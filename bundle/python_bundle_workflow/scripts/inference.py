@@ -14,13 +14,15 @@ import os
 import sys
 from glob import glob
 
+import nibabel as nib
+import numpy as np
 import torch
 from ignite.metrics import Accuracy
 
 from monai.apps import get_logger
 from monai.bundle import BundleWorkflow
 from monai.config import print_config
-from monai.data import Dataset, DataLoader
+from monai.data import create_test_image_3d, Dataset, DataLoader
 from monai.engines import SupervisedEvaluator
 from monai.handlers import CheckpointLoader, MeanDice, StatsHandler, from_engine
 from monai.inferers import SlidingWindowInferer

@@ -125,7 +125,7 @@ def main():
                         visualize_one_slice_in_3d_image(check_data["image"][0, 0, ...], axis).transpose([2, 1, 0]),
                         1,
                     )
-                print(f"Scaling factor set to {1 / torch.std(z)}")
+                print(f"Scaling factor set to {1/torch.std(z)}")
     scale_factor = 1 / torch.std(z)
     print(f"Rank {rank}: local scale_factor: {scale_factor}")
     if ddp_bool:
@@ -175,6 +175,7 @@ def main():
 
     for epoch in range(max_epochs):
         unet.train()
+        epoch_loss = 0
         lr_scheduler.step()
         if ddp_bool:
             train_loader.sampler.set_epoch(epoch)

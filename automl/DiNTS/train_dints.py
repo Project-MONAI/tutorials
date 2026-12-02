@@ -44,50 +44,80 @@ Some codes are taken from https://github.com/pytorch/examples/blob/master/imagen
 """
 
 import argparse
+import copy
 import json
 import logging
 import monai
+import nibabel as nib
 import numpy as np
 import os
+import pandas as pd
+import pathlib
+import shutil
 import sys
+import tempfile
 import time
 import torch
 import torch.distributed as dist
+import torch.nn as nn
+import torch.nn.functional as F
 import yaml
 
 from datetime import datetime
+from glob import glob
+from monai.apps import download_and_extract
 from monai.data import (
+    DataLoader,
     ThreadDataLoader,
+    decollate_batch,
 )
 from monai.transforms import (
+    apply_transform,
+    Randomizable,
+    Transform,
     AsDiscrete,
+    AsDiscreted,
     CastToTyped,
     Compose,
+    ConcatItemsd,
     CopyItemsd,
+    CropForegroundd,
+    DivisiblePadd,
     EnsureChannelFirstd,
     EnsureType,
     EnsureTyped,
+    KeepLargestConnectedComponent,
     Lambdad,
     LoadImaged,
+    NormalizeIntensityd,
     Orientationd,
     ScaleIntensityRanged,
+    ThresholdIntensityd,
     RandCropByLabelClassesd,
+    RandCropByPosNegLabeld,
     RandGaussianNoised,
     RandGaussianSmoothd,
     RandShiftIntensityd,
     RandScaleIntensityd,
+    RandSpatialCropd,
+    RandSpatialCropSamplesd,
     RandFlipd,
     RandRotated,
+    RandRotate90d,
     RandZoomd,
     Spacingd,
     SpatialPadd,
+    SqueezeDimd,
+    ToDeviced,
+    ToNumpyd,
     ToTensord,
 )
-from monai.data import partition_dataset
+from monai.data import Dataset, create_test_image_3d, DistributedSampler, list_data_collate, partition_dataset
 from monai.inferers import sliding_window_inference
 from monai.metrics import compute_meandice
 from monai.utils import set_determinism
 from scipy import ndimage
+from torch import nn
 from torch.nn.parallel import DistributedDataParallel
 from torch.utils.tensorboard import SummaryWriter
 
@@ -367,7 +397,7 @@ def main():
 
         model = DistributedDataParallel(model, device_ids=[device], find_unused_parameters=True)
 
-    if args.checkpoint is not None and os.path.isfile(args.checkpoint):
+    if args.checkpoint != None and os.path.isfile(args.checkpoint):
         print("[info] fine-tuning pre-trained checkpoint {0:s}".format(args.checkpoint))
         model.load_state_dict(torch.load(args.checkpoint, map_location=device, weights_only=True))
         torch.cuda.empty_cache()
@@ -386,7 +416,9 @@ def main():
     val_interval = num_epochs_per_validation
     best_metric = -1
     best_metric_epoch = -1
+    epoch_loss_values = list()
     idx_iter = 0
+    metric_values = list()
 
     if dist.get_rank() == 0:
         writer = SummaryWriter(log_dir=os.path.join(args.output_root, "Events"))
@@ -540,7 +572,7 @@ def main():
                         dict_file["best_avg_dice_score_epoch"] = int(best_metric_epoch)
                         dict_file["best_avg_dice_score_iteration"] = int(idx_iter)
                         with open(os.path.join(args.output_root, "progress.yaml"), "w") as out_file:
-                            yaml.dump(dict_file, stream=out_file)
+                            documents = yaml.dump(dict_file, stream=out_file)
 
                     print(
                         "current epoch: {} current mean dice: {:.4f} best mean dice: {:.4f} at epoch {}".format(

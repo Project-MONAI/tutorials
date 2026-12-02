@@ -23,6 +23,7 @@ from monai.utils import set_determinism
 
 from scripts.sample import LDMSampler, check_input
 from scripts.utils import define_instance
+from scripts.utils_plot import find_label_center_loc, get_xyz_plot, show_image
 from scripts.download_model_data import download_model_data
 
 
@@ -66,7 +67,7 @@ def main():
     )
     args = parser.parse_args()
     # Step 0: configuration
-    logging.getLogger("maisi.inference")
+    logger = logging.getLogger("maisi.inference")
 
     maisi_version = args.version
 
@@ -208,7 +209,7 @@ def main():
     )
 
     print(f"The generated image/mask pairs will be saved in {args.output_dir}.")
-    ldm_sampler.sample_multiple_images(args.num_output_samples)
+    output_filenames = ldm_sampler.sample_multiple_images(args.num_output_samples)
     print("MAISI image/mask generation finished")
 
 

@@ -10,9 +10,12 @@
 # limitations under the License.
 
 import numpy as np
+import os
 import torch
 import glob
 import random
+from monai.data import DataLoader
+from monai.transforms.transform import Transform
 from monai.transforms import (
     LoadImage,
     Rotate,
@@ -33,7 +36,7 @@ class Dataset(torch.utils.data.Dataset):
     def __init__(self, image_file_list, transforms, shuffle_transforms=1):
         self.image_file_list = image_file_list
         if shuffle_transforms:
-            [
+            transform_list = [
                 LoadImage(image_only=True),
                 EnsureChannelFirst(channel_dim="no_channel"),
                 Resize((299, 299)),
@@ -120,7 +123,8 @@ class AugmentData(object):
 def main():
     image_dir = "./exampleImages"
     image_file_list = glob.glob(image_dir + "/*.png")
-    [RandFlip(), Rotate(20), NormalizeIntensity(), Rotate90()]
+    output_size = (400, 400)
+    transform_list = [RandFlip(), Rotate(20), NormalizeIntensity(), Rotate90()]
 
     # print(LoadImage(image_only=True)(image_file_list[0]).shape)
     # train_dataset=Dataset(image_file_list, transform_list, shuffle_transforms=0)

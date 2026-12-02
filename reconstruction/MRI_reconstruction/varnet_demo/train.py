@@ -35,7 +35,7 @@ from monai.losses.ssim_loss import SSIMLoss
 
 from pathlib import Path
 import argparse
-from monai.data import CacheDataset, DataLoader
+from monai.data import CacheDataset, DataLoader, decollate_batch
 from torch.utils.tensorboard import SummaryWriter
 
 import logging
@@ -43,6 +43,7 @@ import os
 import sys
 from datetime import datetime
 import time
+from collections import defaultdict
 import random
 
 seed = 123
@@ -188,11 +189,11 @@ def trainer(args):
                 loss.backward()
                 optimizer.step()
                 epoch_loss += loss.item()
-                print(f"{step}, train_loss: {epoch_loss / step:.4f}", "\r", end="")
+                print(f"{step}, train_loss: {epoch_loss/step:.4f}", "\r", end="")
         scheduler.step()
         epoch_loss /= step
         writer.add_scalar("train_loss", epoch_loss, epoch + 1)
-        print(f"epoch {epoch + 1} average loss: {epoch_loss:.4f} time elapsed: {(time.time() - tic) / 60:.2f} mins")
+        print(f"epoch {epoch + 1} average loss: {epoch_loss:.4f} time elapsed: {(time.time()-tic)/60:.2f} mins")
 
         # validation
         if (epoch + 1) % val_interval == 0:
@@ -200,7 +201,7 @@ def trainer(args):
             with torch.no_grad():
                 val_ssim = list()
                 for val_data in val_loader:
-                    input, mask, target, _fname = (
+                    input, mask, target, fname = (
                         val_data["kspace_masked"].to(device),
                         val_data["mask"][0].to(device),
                         val_data["reconstruction_rss"].to(device),

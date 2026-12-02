@@ -33,7 +33,7 @@ def preprocess(dicom_root, out_path, ids, images, densities, process_image=True)
     assert len(ids) == len(images) == len(densities)
     for i, (id, image, density) in enumerate(zip(ids, images, densities)):
         if (i + 1) % 200 == 0:
-            print(f"processing {i + 1} of {len(ids)}...")
+            print(f"processing {i+1} of {len(ids)}...")
         dir_name = image.split(os.path.sep)[0]
         img_file = glob.glob(os.path.join(dicom_root, dir_name, "**", "*.dcm"), recursive=True)
         assert len(img_file) == 1, f"No unique dicom image found for {dir_name}!"
@@ -177,21 +177,21 @@ def main():
     val_densities = train_val_densities[val_index]
 
     # check that there is no patient overlap
-    assert len(np.intersect1d(train_patients_ids, val_patients_ids)) == 0, (
-        "Overlapping patients in train and validation!"
-    )
+    assert (
+        len(np.intersect1d(train_patients_ids, val_patients_ids)) == 0
+    ), "Overlapping patients in train and validation!"
     assert len(np.intersect1d(train_patients_ids, test_patients_ids)) == 0, "Overlapping patients in train and test!"
     assert len(np.intersect1d(val_patients_ids, test_patients_ids)) == 0, "Overlapping patients in validation and test!"
 
     n_total = len(train_images) + len(val_images) + len(test_images)
     print(20 * "-")
-    print(f"Train : {len(train_images)} ({100 * len(train_images) / n_total:.2f}%)")
-    print(f"Val   : {len(val_images)}   ({100 * len(val_images) / n_total:.2f}%)")
-    print(f"Test  : {len(test_images)}  ({100 * len(test_images) / n_total:.2f}%)")
+    print(f"Train : {len(train_images)} ({100*len(train_images)/n_total:.2f}%)")
+    print(f"Val   : {len(val_images)}   ({100*len(val_images)/n_total:.2f}%)")
+    print(f"Test  : {len(test_images)}  ({100*len(test_images)/n_total:.2f}%)")
     print(20 * "-")
     print(f"Total : {n_total}")
     assert n_total == len(image_file_path), (
-        f"mismatch between total split images ({n_total}) and length of all images {len(image_file_path)}!"
+        f"mismatch between total split images ({n_total})" f" and length of all images {len(image_file_path)}!"
     )
 
     """ split train/validation dataset for n_clients """
@@ -209,7 +209,7 @@ def main():
     dc_tags = []
     saved_filenames = []
     for c in range(n_clients):
-        site_name = f"site-{c + 1}"
+        site_name = f"site-{c+1}"
         print(f"Preprocessing training set of client {site_name}")
         _curr_patient_ids = split_train_patients_ids[c]
         _curr_indices = get_indices(train_patients_ids, _curr_patient_ids)
@@ -266,9 +266,9 @@ def main():
     print(f"Successfully converted a total {len(saved_filenames)} of {len(image_file_path)} images.")
 
     # check that there were no duplicated files
-    assert len(saved_filenames) == len(np.unique(saved_filenames)), (
-        f"Not all generated files ({len(saved_filenames)}) are unique ({len(np.unique(saved_filenames))})!"
-    )
+    assert len(saved_filenames) == len(
+        np.unique(saved_filenames)
+    ), f"Not all generated files ({len(saved_filenames)}) are unique ({len(np.unique(saved_filenames))})!"
 
     print(f"Data lists saved wit prefix {out_dataset_prefix}")
     print(50 * "=")

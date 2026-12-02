@@ -15,6 +15,7 @@ API Endpoint Tests
 Tests for FastAPI endpoints including health checks and prediction.
 """
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app

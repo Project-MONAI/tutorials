@@ -225,7 +225,7 @@ def main(args):
             save_checkpoint(args, epoch, model_without_ddp, 0.0, optimizer, best_model=False)
 
     total_time = time.time() - start_time
-    str(datetime.timedelta(seconds=int(total_time)))
+    total_time_str = str(datetime.timedelta(seconds=int(total_time)))
 
 
 def train_one_epoch(args, model, data_loader, optimizer, epoch, loss_functions):
@@ -237,7 +237,7 @@ def train_one_epoch(args, model, data_loader, optimizer, epoch, loss_functions):
     loss_cont_meter = AverageMeter()
     loss_meter = AverageMeter()
 
-    AverageMeter()
+    norm_meter = AverageMeter()
 
     start = time.time()
     end = time.time()
@@ -317,7 +317,7 @@ def validate(data_loader, model, loss_functions):
         loss = reduce_tensor(val_loss)
         loss_l1_meter.update(loss.item(), inputs.size(0))
 
-        print(f"Test: [{idx}/{len(data_loader)}]\tLoss_L1 {loss_l1_meter.val:.4f} ({loss_l1_meter.avg:.4f})\t")
+        print(f"Test: [{idx}/{len(data_loader)}]\t" f"Loss_L1 {loss_l1_meter.val:.4f} ({loss_l1_meter.avg:.4f})\t")
 
     print(f" * Val Loss {loss_l1_meter.avg:.3f}")
 

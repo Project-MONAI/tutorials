@@ -20,7 +20,7 @@ from ignite.handlers import EarlyStopping, ModelCheckpoint
 from ignite.metrics import Accuracy
 
 import monai
-from monai.data import ImageDataset, DataLoader
+from monai.data import ImageDataset, decollate_batch, DataLoader
 from monai.handlers import StatsHandler, TensorBoardStatsHandler, stopping_fn_from_metric
 from monai.transforms import EnsureChannelFirst, Compose, RandRotate90, Resize, ScaleIntensity
 

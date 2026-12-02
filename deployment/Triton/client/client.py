@@ -37,6 +37,7 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 from tritonclient.utils import *
+import tritonclient.grpc as grpcclient
 import tritonclient.http as httpclient
 
 import argparse

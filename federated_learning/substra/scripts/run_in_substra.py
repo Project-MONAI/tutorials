@@ -65,7 +65,7 @@ train_dataset_key = client.add_dataset(
 # Create the train data samples
 train_data_sample_keys = []
 for i, train_data_sample_folder in enumerate(TRAIN_DATA_SAMPLE_FOLDERS):
-    print(f"Adding train data sample {i + 1}/{len(TRAIN_DATA_SAMPLE_FOLDERS)}")
+    print(f"Adding train data sample {i+1}/{len(TRAIN_DATA_SAMPLE_FOLDERS)}")
     data_sample_key = client.add_data_sample(
         {
             "path": train_data_sample_folder,
@@ -98,7 +98,7 @@ test_dataset_key = client.add_dataset(
 # Create the test data samples
 test_data_sample_keys = []
 for i, test_data_sample_folder in enumerate(TEST_DATA_SAMPLE_FOLDERS):
-    print(f"Adding test data sample {i + 1}/{len(TEST_DATA_SAMPLE_FOLDERS)}")
+    print(f"Adding test data sample {i+1}/{len(TEST_DATA_SAMPLE_FOLDERS)}")
     data_sample_key = client.add_data_sample(
         {
             "path": test_data_sample_folder,
@@ -205,4 +205,4 @@ while True:
     time.sleep(10)
 
 end = time.time()
-print(f"Execution took {(end - start) / 60:.2f} minutes with the status {compute_plan.status}")
+print(f"Execution took {(end - start)/60:.2f} minutes with the status {compute_plan.status}")

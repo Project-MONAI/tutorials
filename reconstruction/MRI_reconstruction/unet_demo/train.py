@@ -17,6 +17,7 @@ from fastmri_ssim import skimage_ssim
 from monai.transforms import (
     Compose,
     LoadImaged,
+    ScaleIntensityRanged,
     EnsureTyped,
     ThresholdIntensityd,
 )
@@ -34,7 +35,7 @@ from monai.networks.nets import BasicUNet
 
 from pathlib import Path
 import argparse
-from monai.data import CacheDataset, DataLoader
+from monai.data import CacheDataset, DataLoader, decollate_batch
 from torch.utils.tensorboard import SummaryWriter
 
 import logging
@@ -179,11 +180,11 @@ def trainer(args):
                 loss.backward()
                 optimizer.step()
                 epoch_loss += loss.item()
-                print(f"{step}, train_loss: {epoch_loss / step:.4f}", "\r", end="")
+                print(f"{step}, train_loss: {epoch_loss/step:.4f}", "\r", end="")
         scheduler.step()
         epoch_loss /= step
         writer.add_scalar("train_loss", epoch_loss, epoch + 1)
-        print(f"epoch {epoch + 1} average loss: {epoch_loss:.4f} time elapsed: {(time.time() - tic) / 60:.2f} mins")
+        print(f"epoch {epoch + 1} average loss: {epoch_loss:.4f} time elapsed: {(time.time()-tic)/60:.2f} mins")
 
         # validation
         if (epoch + 1) % val_interval == 0:

@@ -19,7 +19,7 @@ of medical images using MONAI models.
 import logging
 import time
 from io import BytesIO
-from typing import Dict
+from typing import Dict, Tuple
 
 import nibabel as nib
 import numpy as np
@@ -128,7 +128,7 @@ class InferenceEngine:
                 img = nib.load(image_buffer)
                 return img.get_fdata()
             else:
-                raise ValueError(f"Unsupported image format: {filename}. Supported formats: .nii, .nii.gz")
+                raise ValueError(f"Unsupported image format: {filename}. " "Supported formats: .nii, .nii.gz")
         except Exception as e:
             raise ValueError(f"Failed to load image: {str(e)}")
 

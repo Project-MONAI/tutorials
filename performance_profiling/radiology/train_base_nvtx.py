@@ -198,7 +198,11 @@ with torch.autograd.profiler.emit_nvtx():
 
                 epoch_loss += loss.item()
                 epoch_len = len(train_ds) // train_loader.batch_size
-                print(f"{step}/{epoch_len}, train_loss: {loss.item():.4f}, step time: {(time.time() - step_start):.4f}")
+                print(
+                    f"{step}/{epoch_len}, "
+                    f"train_loss: {loss.item():.4f}, "
+                    f"step time: {(time.time() - step_start):.4f}"
+                )
                 writer.add_scalar("train_loss", loss.item(), epoch_len * epoch + step)
             epoch_loss /= step
             epoch_loss_values.append(epoch_loss)
@@ -246,8 +250,12 @@ with torch.autograd.profiler.emit_nvtx():
                         f" at epoch: {best_metric_epoch}"
                     )
                     writer.add_scalar("val_mean_dice", metric, epoch + 1)
-        print(f"time consuming of epoch {epoch + 1} is: {(time.time() - epoch_start):.4f}")
+        print(f"time consuming of epoch {epoch + 1} is:" f" {(time.time() - epoch_start):.4f}")
         epoch_times.append(time.time() - epoch_start)
 
 total_time = time.time() - total_start
-print(f"train completed, best_metric: {best_metric:.4f} at epoch: {best_metric_epoch} total time: {total_time:.4f}")
+print(
+    f"train completed, best_metric: {best_metric:.4f}"
+    f" at epoch: {best_metric_epoch}"
+    f" total time: {total_time:.4f}"
+)

@@ -1,6 +1,15 @@
+[project]
+name = "MONAI Tutorials"
+description = "Tutorials for using MONAI and related concepts"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "MONAI Consortium", email = "monai.contact@gmail.com" }]
+
 [tool.black]
 line-length = 120
-target-version = ['py37', 'py38', 'py39', 'py310']
+target-version = ['py311', 'py312']
 include = '\.pyi?$'
 exclude = '''
 (
@@ -29,7 +38,7 @@ line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "N"]
-ignore = ["E203", "W503", "N812"]
+ignore = ["E203", "N812"]
 fixable = ["ALL"]
 unsafe-fixes = true
 

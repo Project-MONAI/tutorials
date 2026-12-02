@@ -16,7 +16,6 @@ import logging
 import sys
 import time
 
-import cv2
 import numpy as np
 import torch
 from generate_transforms import (
@@ -70,9 +69,9 @@ def main():
 
     amp = True
     if amp:
-        compute_dtype = torch.float16
+        pass
     else:
-        compute_dtype = torch.float32
+        pass
 
     monai.config.print_config()
     torch.backends.cudnn.benchmark = True
@@ -302,7 +301,7 @@ def main():
             tensorboard_writer.add_scalar("train_loss", loss.detach().item(), epoch_len * epoch + step)
 
         end_time = time.time()
-        print(f"Training time: {end_time-start_time}s")
+        print(f"Training time: {end_time - start_time}s")
         del inputs, batch_data
         torch.cuda.empty_cache()
         gc.collect()
@@ -347,7 +346,7 @@ def main():
                     val_targets_all += val_data
 
             end_time = time.time()
-            print(f"Validation time: {end_time-start_time}s")
+            print(f"Validation time: {end_time - start_time}s")
 
             # visualize an inference image and boxes to tensorboard
             draw_img = visualize_one_xy_slice_in_3d_image(
@@ -394,13 +393,12 @@ def main():
                 torch.jit.save(detector.network, env_dict["model_path"])
                 print("saved new best metric model")
             print(
-                "current epoch: {} current metric: {:.4f} "
-                "best metric: {:.4f} at epoch {}".format(
+                "current epoch: {} current metric: {:.4f} best metric: {:.4f} at epoch {}".format(
                     epoch + 1, val_epoch_metric, best_val_epoch_metric, best_val_epoch
                 )
             )
 
-    print(f"train completed, best_metric: {best_val_epoch_metric:.4f} " f"at epoch: {best_val_epoch}")
+    print(f"train completed, best_metric: {best_val_epoch_metric:.4f} at epoch: {best_val_epoch}")
     tensorboard_writer.close()
 
 

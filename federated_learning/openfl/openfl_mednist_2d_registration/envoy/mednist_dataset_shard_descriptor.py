@@ -93,4 +93,4 @@ class MedNistShardDescriptor(ShardDescriptor):
     @property
     def dataset_description(self) -> str:
         """Return the shard dataset description."""
-        return f"Mednist dataset, shard number {self.rank}" f" out of {self.worldsize}"
+        return f"Mednist dataset, shard number {self.rank} out of {self.worldsize}"

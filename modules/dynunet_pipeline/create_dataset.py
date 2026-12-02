@@ -94,6 +94,6 @@ def get_data(args, batch_size=1, mode="train"):
             drop_last=True,
         )
     else:
-        raise ValueError(f"mode should be train, validation or test.")
+        raise ValueError("mode should be train, validation or test.")
 
     return properties, data_loader

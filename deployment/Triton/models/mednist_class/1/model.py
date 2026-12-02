@@ -37,7 +37,6 @@
 
 import json
 import logging
-from monai.transforms.utility.array import CastToType
 import numpy as np
 import os
 import pathlib
@@ -52,20 +51,11 @@ from monai.apps.utils import download_and_extract
 from monai.inferers.inferer import SimpleInferer
 from monai.transforms import Compose
 from monai.transforms import (
-    Activations,
     EnsureChannelFirst,
-    AsDiscrete,
-    CropForeground,
-    CastToType,
-    EnsureType,
     LoadImage,
     Lambda,
     ScaleIntensity,
-    ScaleIntensityRange,
-    ToNumpy,
     ToTensor,
-    Transform,
-    Resize,
 )
 
 import triton_python_backend_utils as pb_utils
@@ -155,7 +145,6 @@ class TritonPythonModel:
         """
 
         responses = []
-        batched_img = []
         print("starting request")
         for request in requests:
             # get the input by name (as configured in config.pbtxt)

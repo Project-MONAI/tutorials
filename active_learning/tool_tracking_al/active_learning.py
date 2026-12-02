@@ -82,19 +82,19 @@ def main():
 
     # Base directory where all model collections will go
     base_model_dir = os.path.normpath(args.base_dir)
-    if os.path.exists(args.base_dir) == False:
+    if not os.path.exists(args.base_dir):
         os.mkdir(args.base_dir)
 
     base_model_dir = os.path.join(base_model_dir, "all_models")
-    if os.path.exists(base_model_dir) == False:
+    if not os.path.exists(base_model_dir):
         os.mkdir(base_model_dir)
 
     json_base_dir = os.path.join(base_model_dir, "all_jsons")
-    if os.path.exists(json_base_dir) == False:
+    if not os.path.exists(json_base_dir):
         os.mkdir(json_base_dir)
 
     fig_base_dir = os.path.join(base_model_dir, "qa_figs")
-    if os.path.exists(fig_base_dir) == False:
+    if not os.path.exists(fig_base_dir):
         os.mkdir(fig_base_dir)
 
     # Root data path
@@ -222,7 +222,7 @@ def main():
         # Create current active model path
         model_name = "model_" + str(active_iter)
         active_model_dir = os.path.join(base_model_dir, model_name)
-        if os.path.exists == False:
+        if not os.path.exists:
             os.mkdir(active_model_dir)
 
         # Define Summary Writer
@@ -315,7 +315,7 @@ def main():
                 # Total Loss Storage of value
                 epoch_loss += loss_dice.item()
 
-                print(f"{step}/{(len(train_ds)) // train_loader.batch_size}, " f"train_loss: {loss_dice.item():.4f}")
+                print(f"{step}/{(len(train_ds)) // train_loader.batch_size}, train_loss: {loss_dice.item():.4f}")
 
             epoch_loss /= step
             epoch_loss_values.append(epoch_loss)

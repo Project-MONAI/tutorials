@@ -203,7 +203,7 @@ def convert_mesh_to_usd(input_file, output_file):
                 print(f"Processing mesh: {node_name} {geom_name}")
                 # Create a unique path for each mesh
                 node_path = f"/World/{node_name}"
-                xform = UsdGeom.Xform.Define(stage, node_path)
+                UsdGeom.Xform.Define(stage, node_path)
                 # Define the Mesh under the Xform
                 mesh_path = f"{node_path}/Mesh"
                 usd_mesh = UsdGeom.Mesh.Define(stage, mesh_path)

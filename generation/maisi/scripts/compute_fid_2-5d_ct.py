@@ -106,7 +106,6 @@ import sys
 import torch
 import fire
 import monai
-import re
 import torch.distributed as dist
 import torch.nn.functional as F
 
@@ -150,7 +149,7 @@ def drop_empty_slice(slices, empty_threshold: float):
         else:
             outputs.append(True)
 
-    logger.info(f"Empty slice drop rate {round((n_drop/len(slices))*100,1)}%")
+    logger.info(f"Empty slice drop rate {round((n_drop / len(slices)) * 100, 1)}%")
     return outputs
 
 
@@ -501,12 +500,10 @@ def main(
         feature_network = torch.hub.load(
             "Warvito/radimagenet-models", model="radimagenet_resnet50", verbose=True, trust_repo=True
         )
-        suffix = "radimagenet_resnet50"
     else:
         import torchvision
 
         feature_network = torchvision.models.squeezenet1_1(pretrained=True)
-        suffix = "squeezenet1_1"
 
     feature_network.to(device)
     feature_network.eval()
@@ -631,9 +628,7 @@ def main(
     real_features_xy = torch.vstack(real_features_xy)
     real_features_yz = torch.vstack(real_features_yz)
     real_features_zx = torch.vstack(real_features_zx)
-    logger.info(
-        f"Real feature shapes: {real_features_xy.shape}, " f"{real_features_yz.shape}, {real_features_zx.shape}"
-    )
+    logger.info(f"Real feature shapes: {real_features_xy.shape}, {real_features_yz.shape}, {real_features_zx.shape}")
 
     # -------------------------------------------------------------------------
     # Extract features for Synthetic Dataset
@@ -672,7 +667,7 @@ def main(
     synth_features_yz = torch.vstack(synth_features_yz)
     synth_features_zx = torch.vstack(synth_features_zx)
     logger.info(
-        f"Synth feature shapes: {synth_features_xy.shape}, " f"{synth_features_yz.shape}, {synth_features_zx.shape}"
+        f"Synth feature shapes: {synth_features_xy.shape}, {synth_features_yz.shape}, {synth_features_zx.shape}"
     )
 
     # -------------------------------------------------------------------------

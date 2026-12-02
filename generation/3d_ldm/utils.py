@@ -133,7 +133,7 @@ def prepare_dataloader(
         val_ds, batch_size=batch_size, shuffle=False, num_workers=0, pin_memory=False, sampler=val_sampler
     )
     if rank == 0:
-        print(f'Image shape {train_ds[0]["image"].shape}')
+        print(f"Image shape {train_ds[0]['image'].shape}")
     return train_loader, val_loader
 
 

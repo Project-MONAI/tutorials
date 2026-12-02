@@ -137,7 +137,7 @@ def create_model(cfg, device):
             pretrained_url=pretrained_model,
             freeze_encoder=True,
         ).to(device)
-        print(f'stage{cfg["stage"]} start!')
+        print(f"stage{cfg['stage']} start!")
     else:
         model = HoVerNet(
             mode=cfg["mode"],
@@ -149,7 +149,7 @@ def create_model(cfg, device):
             freeze_encoder=False,
         ).to(device)
         model.load_state_dict(torch.load(cfg["ckpt"], weights_only=True)["model"])
-        print(f'stage{cfg["stage"]}, success load weight!')
+        print(f"stage{cfg['stage']}, success load weight!")
 
     return model
 

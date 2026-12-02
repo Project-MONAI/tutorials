@@ -17,7 +17,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-import numpy as np
 import torch
 from monai.inferers import LatentDiffusionInferer
 from monai.networks.schedulers import DDPMScheduler

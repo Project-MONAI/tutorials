@@ -22,7 +22,7 @@ from ignite.engine import Engine
 
 from monai import config
 from monai.data import ImageDataset, create_test_image_3d, decollate_batch, DataLoader
-from monai.handlers import CheckpointLoader, MeanDice, StatsHandler
+from monai.handlers import CheckpointLoader, StatsHandler
 from monai.inferers import sliding_window_inference
 from monai.networks.nets import UNet
 from monai.transforms import Activations, EnsureChannelFirst, AsDiscrete, Compose, SaveImage, ScaleIntensity

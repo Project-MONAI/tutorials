@@ -31,5 +31,5 @@ class ExampleImageGenerator:
             Image.fromarray((seg * 255).astype("uint8")).save(os.path.join(tempdir, f"seg{i:d}.png"))
 
         images = sorted(glob(os.path.join(tempdir, "img*.png")))
-        segs = sorted(glob(os.path.join(tempdir, "seg*.png")))
+        sorted(glob(os.path.join(tempdir, "seg*.png")))
         return (images, seg)

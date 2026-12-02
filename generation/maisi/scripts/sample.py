@@ -11,7 +11,6 @@
 
 import json
 import logging
-import math
 import os
 import random
 import time
@@ -458,8 +457,8 @@ def check_input(
             f"`'spacing'({spacing}mm) and 'output_size'({output_size}) together decide the output field of view (FOV). The FOV will be {FOV}mm. We recommend the FOV in x and y axis to be at least 256mm for head, and at least 384mm for other body regions like abdomen. There is no such restriction for z-axis."
         )
 
-    if controllable_anatomy_size == None:
-        logging.info(f"`controllable_anatomy_size` is not provided.")
+    if controllable_anatomy_size is None:
+        logging.info("`controllable_anatomy_size` is not provided.")
         return
 
     # check controllable_anatomy_size format
@@ -770,8 +769,6 @@ class LDMSampler:
             logging.info(f"---- Mask preparation time: {end_time - start_time} seconds ----")
             torch.cuda.empty_cache()
             # generate image/label pairs
-            to_generate = True
-            try_time = 0
             # start generation
             synthetic_images, synthetic_labels = self.sample_one_pair(
                 combine_label_or,
@@ -819,7 +816,6 @@ class LDMSampler:
                     self.output_dir, "sample_" + output_postfix + "_label" + self.label_output_ext
                 )
                 output_filenames.append([synthetic_images_filename, synthetic_labels_filename])
-                to_generate = False
             else:
                 logging.info("Generated image/label pair did not pass quality check, will re-generate another pair.")
         return output_filenames

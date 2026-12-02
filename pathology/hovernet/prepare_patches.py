@@ -71,9 +71,9 @@ class PatchExtractor:
     def __get_patch(self, x, ptx):
         pty = (ptx[0] + self.patch_size[0], ptx[1] + self.patch_size[1])
         win = x[ptx[0] : pty[0], ptx[1] : pty[1]]
-        assert (
-            win.shape[0] == self.patch_size[0] and win.shape[1] == self.patch_size[1]
-        ), "[BUG] Incorrect Patch Size {0}".format(win.shape)
+        assert win.shape[0] == self.patch_size[0] and win.shape[1] == self.patch_size[1], (
+            "[BUG] Incorrect Patch Size {0}".format(win.shape)
+        )
         return win
 
     def __extract_valid(self, x):

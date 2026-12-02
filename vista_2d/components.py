@@ -9,10 +9,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import json
 import os
 
-import cv2
 import fastremap
 import numpy as np
 import PIL

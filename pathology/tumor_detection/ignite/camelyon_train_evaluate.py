@@ -71,7 +71,7 @@ def set_device(cfg):
     if gpus and torch.cuda.is_available():
         os.environ["CUDA_VISIBLE_DEVICES"] = ",".join([str(n) for n in gpus])
         device = torch.device("cuda")
-        print(f'CUDA is being used with GPU Id(s): {os.environ["CUDA_VISIBLE_DEVICES"]}')
+        print(f"CUDA is being used with GPU Id(s): {os.environ['CUDA_VISIBLE_DEVICES']}")
     else:
         device = torch.device("cpu")
         print("CPU only!")

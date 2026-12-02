@@ -21,7 +21,6 @@ import nibabel as nib
 import numpy as np
 import torch
 import torch.distributed as dist
-from monai.inferers import sliding_window_inference
 from monai.inferers.inferer import SlidingWindowInferer
 from monai.networks.schedulers import RFlowScheduler
 from monai.utils import set_determinism

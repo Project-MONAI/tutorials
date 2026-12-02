@@ -166,8 +166,6 @@ def main():
     autoencoder_warm_up_n_epochs = 5
     max_epochs = args.autoencoder_train["max_epochs"]
     val_interval = args.autoencoder_train["val_interval"]
-    intermediary_images = []
-    n_example_images = 4
     best_val_recon_epoch_loss = 100.0
     total_step = 0
 

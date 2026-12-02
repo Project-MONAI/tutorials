@@ -175,7 +175,7 @@ def prepare_brats2d_dataloader(
         sampler=val_sampler,
     )
     if rank == 0:
-        print(f'Image shape {train_ds[0][0]["image"].shape}')
+        print(f"Image shape {train_ds[0][0]['image'].shape}")
     return train_loader, val_loader
 
 

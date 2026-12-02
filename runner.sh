@@ -139,7 +139,6 @@ skip_run_papermill=("${skip_run_papermill[@]}" .*TCIA_PROSTATEx_Prostate_MRI_Ana
 skip_run_papermill=("${skip_run_papermill[@]}" .*maisi_inference_tutorial.ipynb*)
 skip_run_papermill=("${skip_run_papermill[@]}" .*image_restoration.ipynb*)  # monai.networks.nets.restormer not yet in dev branch
 skip_run_papermill=("${skip_run_papermill[@]}" .*05_spleen_segmentation_lightning*)  # requires GPU; hardcoded .to("cuda") with no CPU fallback
-skip_run_papermill=("${skip_run_papermill[@]}" .*deep_atlas_tutorial*)  # requires GPU; device hardcoded to "cuda:0"
 
 # output formatting
 separator=""
@@ -554,7 +553,6 @@ function _run_notebook {
 
         echo Checking PEP8 compliance...
         jupytext "$filename" --opt custom_cell_magics="writefile" -w --to script -o - | \
-            sed 's/\(^\s*\)%/\1pass  # %/' | \
             sed 's/\(^#.*\)$/\1  # noqa: E501/' | \
             flake8 - --show-source --extend-ignore=E203,N812,W503 --max-line-length 120
         local success=$?

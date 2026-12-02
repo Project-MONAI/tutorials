@@ -99,6 +99,7 @@ Function Arguments (main):
         Target shape as "XxYxZ" for padding, cropping, or resampling operations.
 """
 
+
 from __future__ import annotations
 
 import os

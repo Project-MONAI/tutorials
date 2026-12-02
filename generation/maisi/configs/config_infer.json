@@ -1,11 +1,7 @@
 {
     "num_output_samples": 1,
-    "body_region": [
-        "chest"
-    ],
-    "anatomy_list": [
-        "lung tumor"
-    ],
+    "body_region": ["chest"],
+    "anatomy_list": ["lung tumor"],
     "controllable_anatomy_size": [],
     "num_inference_steps": 30,
     "mask_generation_num_inference_steps": 1000,
@@ -21,11 +17,7 @@
         1.5,
         2.0
     ],
-    "autoencoder_sliding_window_infer_size": [
-        48,
-        48,
-        48
-    ],
+    "autoencoder_sliding_window_infer_size": [48,48,48],
     "autoencoder_sliding_window_infer_overlap": 0.6666,
     "controlnet": "$@controlnet_def",
     "diffusion_unet": "$@diffusion_unet_def",

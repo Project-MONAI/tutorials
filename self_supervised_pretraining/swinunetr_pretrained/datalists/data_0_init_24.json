@@ -1,4 +1,4 @@
-{
+ {
     "description": "btcv yucheng",
     "labels": {
         "0": "background",
@@ -89,6 +89,7 @@
             "image": "imagesTr/img0010.nii.gz",
             "label": "labelsTr/label0010.nii.gz"
         },
+
         {
             "image": "imagesTr/img0021.nii.gz",
             "label": "labelsTr/label0021.nii.gz"

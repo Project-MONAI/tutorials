@@ -51,6 +51,7 @@ from monai.transforms import (
 from monai.utils import set_determinism
 from monai.utils.nvtx import Range
 
+
 # set directories
 random.seed(0)
 root_dir = "/tmp/tmp" + "".join(random.choice(string.ascii_lowercase) for i in range(16))

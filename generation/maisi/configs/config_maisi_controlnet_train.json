@@ -1,23 +1,23 @@
 {
- "controlnet_train": {
-  "batch_size": 1,
-  "cache_rate": 0.0,
-  "fold": 0,
-  "lr": 1e-05,
-  "n_epochs": 100,
-  "weighted_loss_label": [
-   129
-  ],
-  "weighted_loss": 100
- },
- "controlnet_infer": {
-  "num_inference_steps": 10,
-  "autoencoder_sliding_window_infer_size": [
-   80,
-   80,
-   80
-  ],
-  "autoencoder_sliding_window_infer_overlap": 0.4,
-  "modality": 1
- }
+    "controlnet_train": {
+        "batch_size": 1,
+        "cache_rate": 0.0,
+        "fold": 0,
+        "lr": 1e-05,
+        "n_epochs": 100,
+        "weighted_loss_label": [
+            129
+        ],
+        "weighted_loss": 100
+    },
+    "controlnet_infer": {
+        "num_inference_steps": 10,
+        "autoencoder_sliding_window_infer_size": [
+            80,
+            80,
+            80
+        ],
+        "autoencoder_sliding_window_infer_overlap": 0.4,
+        "modality": 1
+    }
 }

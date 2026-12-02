@@ -24,7 +24,7 @@ repos:
       - id: detect-private-key
       - id: forbid-new-submodules
       - id: pretty-format-json
-        args: ['--autofix', '--no-sort-keys', '--indent=1']
+        args: ['--autofix', '--no-sort-keys', '--indent=4']
       - id: mixed-line-ending
 
   - repo: https://github.com/psf/black-pre-commit-mirror

@@ -20,7 +20,7 @@ from monai.transforms import Activations, AsDiscrete, Compose
 class MonaiAlgo(tools.algo.Algo):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     loss_function = monai.losses.DiceLoss(sigmoid=True)
-    post_trans = Compose([Activations(sigmoid=True), AsDiscrete(threshold_values=True)])
+    post_trans = Compose([Activations(sigmoid=True), AsDiscrete(threshold=0.5)])
 
     def _get_model(self):
         model = monai.networks.nets.UNet(

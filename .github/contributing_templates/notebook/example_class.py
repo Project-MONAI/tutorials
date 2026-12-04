@@ -32,4 +32,4 @@ class ExampleImageGenerator:
 
         images = sorted(glob(os.path.join(tempdir, "img*.png")))
         segs = sorted(glob(os.path.join(tempdir, "seg*.png")))
-        return (images, seg)
+        return (images, segs)

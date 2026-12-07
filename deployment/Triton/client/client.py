@@ -36,8 +36,7 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-from tritonclient.utils import *
-import tritonclient.grpc as grpcclient
+from tritonclient.utils import np_to_triton_dtype
 import tritonclient.http as httpclient
 
 import argparse
@@ -91,30 +90,16 @@ if __name__ == "__main__":
 
             input0_data = np.array([[image_bytes]], dtype=np.bytes_)
 
-            inputs = [
-                httpclient.InferInput("INPUT0", input0_data.shape, np_to_triton_dtype(input0_data.dtype)),
-            ]
+            inputs = [httpclient.InferInput("INPUT0", input0_data.shape, np_to_triton_dtype(input0_data.dtype))]
 
             inputs[0].set_data_from_numpy(input0_data)
 
-            outputs = [
-                httpclient.InferRequestedOutput("OUTPUT0"),
-            ]
+            outputs = [httpclient.InferRequestedOutput("OUTPUT0")]
 
             inference_start_time = time.time() * 1000
-            response = client.infer(
-                model_name,
-                inputs,
-                request_id=str(uuid4().hex),
-                outputs=outputs,
-            )
+            response = client.infer(model_name, inputs, request_id=str(uuid4().hex), outputs=outputs)
             inference_time = time.time() * 1000 - inference_start_time
 
             result = response.get_response()
-            print(
-                "Classification result for `{}`: {}. (Inference time: {:6.0f} ms)".format(
-                    nifti_file,
-                    response.as_numpy("OUTPUT0").astype(str)[0],
-                    inference_time,
-                )
-            )
+            nresponse = response.as_numpy("OUTPUT0").astype(str)[0]
+            print(f"Classification result for `{nifti_file}`: {nresponse}. (Inference time: {inference_time:6.0f} ms)")

@@ -132,6 +132,8 @@ The examples are standard PyTorch programs and have both dictionary-based and ar
 Training and evaluation examples of 3D regression based on DenseNet3D and [IXI dataset](https://brain-development.org/ixi-dataset).
 
 #### <ins>**3D segmentation**</ins>
+##### [Check small-label retention after random 3D crops](./3d_segmentation/small_label_retention/check_small_label_retention.ipynb)
+Measure whether random crops remove a small segmentation class in a synthetic 3D volume, then reuse the checked crop policy in a MONAI dictionary pipeline.
 ##### [ignite examples](./3d_segmentation/ignite)
 Training and evaluation examples of 3D segmentation based on UNet3D and synthetic dataset.
 The examples are PyTorch Ignite programs and have both dictionary-based and array-based transformations.

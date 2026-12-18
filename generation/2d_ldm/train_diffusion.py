@@ -124,7 +124,7 @@ def main():
                     visualize_2d_image(check_data["image"][0, 0, ...]).transpose([2, 1, 0]),
                     1,
                 )
-                print(f"Scaling factor set to {1/torch.std(z)}")
+                print(f"Scaling factor set to {1 / torch.std(z)}")
     scale_factor = 1 / torch.std(z)
     print(f"Rank {rank}: local scale_factor: {scale_factor}")
     if ddp_bool:
@@ -148,7 +148,7 @@ def main():
                 f"Rank {rank}: Load trained diffusion model from",
                 trained_diffusion_path,
             )
-        except:
+        except:  # noqa: E722
             print(f"Rank {rank}: Train diffusion model from scratch.")
 
     scheduler = DDPMScheduler(

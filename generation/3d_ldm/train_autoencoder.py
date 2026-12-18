@@ -119,13 +119,13 @@ def main():
         try:
             autoencoder.load_state_dict(torch.load(trained_g_path, map_location=map_location, weights_only=True))
             print(f"Rank {rank}: Load trained autoencoder from {trained_g_path}")
-        except:
+        except:  # noqa: E722
             print(f"Rank {rank}: Train autoencoder from scratch.")
 
         try:
             discriminator.load_state_dict(torch.load(trained_d_path, map_location=map_location, weights_only=True))
             print(f"Rank {rank}: Load trained discriminator from {trained_d_path}")
-        except:
+        except:  # noqa: E722
             print(f"Rank {rank}: Train discriminator from scratch.")
 
     if ddp_bool:

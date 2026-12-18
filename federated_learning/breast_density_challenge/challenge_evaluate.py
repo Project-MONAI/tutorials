@@ -75,9 +75,8 @@ def read_prediction(filename, gt, model_name):
             == len(result[site]["pred_probs_bin"])
             == len(result[site]["patient_ids"])
         )
-        assert len(np.unique(result[site]["gt_labels_bin"])) == 2, (
-            f"Expected two kinds of binary labels but got " f"unique labels {np.unique(result[site]['gt_labels_bin'])}"
-        )
+        unique_labels = np.unique(result[site]["gt_labels_bin"])
+        assert len(unique_labels) == 2, f"Expected two kinds of binary labels but got unique labels {unique_labels}."
     return result
 
 
@@ -130,7 +129,7 @@ def evaluate(site_result):
     return metrics
 
 
-def merge_patients(site_result):
+def do_merge_patients(site_result):
     merged_results = {}
     for k in site_result.keys():
         merged_results[k] = []
@@ -179,7 +178,7 @@ def compute_metrics(args):
     metrics = {}
     for s in site_names:
         if merge_patients:
-            pred_result[s] = merge_patients(pred_result[s])
+            pred_result[s] = do_merge_patients(pred_result[s])
 
         print(f"==={s}===")
         if not overall_pred_result:
@@ -198,19 +197,12 @@ def main():
     parser.add_argument("--gt1", type=str, default="../../../dmist_files/dataset_site-1.json")
     parser.add_argument("--gt2", type=str, default="../../../dmist_files/dataset_site-2.json")
     parser.add_argument("--gt3", type=str, default="../../../dmist_files/dataset_site-3.json")
-    parser.add_argument(
-        "--pred",
-        type=str,
-        default="../../../results_acr_5-11-2022/result_server/predictions.json",
-    )
+    parser.add_argument("--pred", type=str, default="../../../results_acr_5-11-2022/result_server/predictions.json")
     parser.add_argument("--test_name", type=str, default="test1")
     parser.add_argument("--model_name", type=str, default="SRV_best_FL_global_model.pt")
     args = parser.parse_args()
 
-    metrics = compute_metrics(args)
-
-    # print(f"Evaluation metrics for {args.model_name} on {args.test_name}:")
-    # print(metrics)
+    compute_metrics(args)
 
 
 if __name__ == "__main__":

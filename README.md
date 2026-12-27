@@ -114,6 +114,9 @@ This notebook shows how to easily integrate MONAI features into existing PyTorch
 It's based on the MedNIST dataset which is very suitable for beginners as a tutorial.
 This tutorial also makes use of MONAI's in-built occlusion sensitivity functionality.
 
+##### [medmnist_tutorial](./2d_classification/medmnist_tutorial.ipynb)
+This tutorial loads and visualizes an official MedMNIST dataset, trains a MONAI classifier, and evaluates it on the held-out test split.
+
 #### <ins>**2D segmentation**
 ##### [torch examples](./2d_segmentation/torch)
 Training and evaluation examples of 2D segmentation based on UNet and synthetic dataset.

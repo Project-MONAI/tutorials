@@ -114,6 +114,10 @@ This notebook shows how to easily integrate MONAI features into existing PyTorch
 It's based on the MedNIST dataset which is very suitable for beginners as a tutorial.
 This tutorial also makes use of MONAI's in-built occlusion sensitivity functionality.
 
+##### [Grading retinal images with RetinaMNIST](./2d_classification/retinamnist_grading.ipynb)
+Download RetinaMNIST from Zenodo with MONAI, inspect the grade distribution and train a small 2D classifier.
+Compare accuracy and quadratic weighted kappa against a majority-class baseline, then explore errors by grade distance.
+
 #### <ins>**2D segmentation**
 ##### [torch examples](./2d_segmentation/torch)
 Training and evaluation examples of 2D segmentation based on UNet and synthetic dataset.

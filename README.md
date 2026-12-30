@@ -109,14 +109,14 @@ handler, and L1-ACE auxiliary training. It compares a validation-selected hard L
 segmentation baseline on separate held-out test volumes.
 
 #### <ins>**2D classification**</ins>
+##### [Grading retinal images with RetinaMNIST](./2d_classification/retinamnist_grading.ipynb)
+See why two classifiers with the same accuracy can have different quadratic weighted kappa scores.
+Train a MONAI classifier on retinal images, compare it with a majority-class baseline and inspect errors by grade.
+
 ##### [mednist_tutorial](./2d_classification/mednist_tutorial.ipynb)
 This notebook shows how to easily integrate MONAI features into existing PyTorch programs.
 It's based on the MedNIST dataset which is very suitable for beginners as a tutorial.
 This tutorial also makes use of MONAI's in-built occlusion sensitivity functionality.
-
-##### [Grading retinal images with RetinaMNIST](./2d_classification/retinamnist_grading.ipynb)
-Download RetinaMNIST from Zenodo with MONAI, inspect the grade distribution and train a small 2D classifier.
-Compare accuracy and quadratic weighted kappa against a majority-class baseline, then explore errors by grade distance.
 
 #### <ins>**2D segmentation**
 ##### [torch examples](./2d_segmentation/torch)

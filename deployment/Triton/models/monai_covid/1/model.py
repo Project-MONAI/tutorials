@@ -62,7 +62,6 @@ from monai.transforms import (
 
 import triton_python_backend_utils as pb_utils
 
-
 logger = logging.getLogger(__name__)
 gdrive_url = "https://developer.download.nvidia.com/assets/Clara/monai/tutorials/covid19_model.tar.gz"
 model_filename = "covid19_model.tar.gz"

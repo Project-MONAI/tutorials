@@ -25,7 +25,7 @@ def readCSV(filename):
             csvreader = csv.reader(f)
             for line in csvreader:
                 lines.append(line)
-    except:
+    except:  # noqa: E722
         with open(filename, "r") as f:
             csvreader = csv.reader(f)
             for line in csvreader:
@@ -36,21 +36,21 @@ def readCSV(filename):
 def tryFloat(value):
     try:
         value = float(value)
-    except:
+    except:  # noqa: E722
         value = value
 
     return value
 
 
-def getColumn(lines, columnid, elementType=""):
+def getColumn(lines, columnid, element_type=""):
     column = []
     for line in lines:
         try:
             value = line[columnid]
-        except:
+        except:  # noqa: E722
             continue
 
-        if elementType == "float":
+        if element_type == "float":
             value = tryFloat(value)
 
         column.append(value)

@@ -253,7 +253,7 @@ def trainer(args):
     writer.close()
 
 
-def __main__():
+def main():
     parser = argparse.ArgumentParser()
 
     # data loader arguments
@@ -369,4 +369,4 @@ def __main__():
     trainer(args)
 
 
-__main__()
+main()

@@ -18,10 +18,10 @@ root_dir = "./data"
 
 src_label = os.path.join(root_dir, "RawData/Training/label")
 
-dst_Spleen = os.path.join(root_dir, "btcv_spleen/labelsTr")
+dst_spleen = os.path.join(root_dir, "btcv_spleen/labelsTr")
 
 os.makedirs(os.path.join(root_dir, "btcv_spleen"), exist_ok=True)
-os.makedirs(dst_Spleen, exist_ok=True)
+os.makedirs(dst_spleen, exist_ok=True)
 
 for path, subdirs, files in os.walk(src_label):
     for file in files:
@@ -53,5 +53,5 @@ for path, subdirs, files in os.walk(src_label):
         if (mask == 1).sum() != 0:
             nib.save(
                 nib.Nifti1Image(mask, affine),
-                os.path.join(dst_Spleen, file),
+                os.path.join(dst_spleen, file),
             )

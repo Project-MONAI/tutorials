@@ -144,8 +144,8 @@ def main():
         try:
             unet.load_state_dict(torch.load(trained_diffusion_path, map_location=map_location, weights_only=True))
             print(f"Rank {rank}: Load trained diffusion model from", trained_diffusion_path)
-        except:
-            print(f"Rank {rank}: Train diffusion model from scratch.")
+        except Exception as e:
+            print(f"Rank {rank}: Train diffusion model from scratch. ({e})")
 
     scheduler = DDPMScheduler(
         num_train_timesteps=args.NoiseScheduler["num_train_timesteps"],

@@ -1,6 +1,15 @@
+[project]
+name = "MONAI Tutorials"
+description = "Tutorials for using MONAI and related concepts"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "MONAI Consortium", email = "monai.contact@gmail.com" }]
+
 [tool.black]
 line-length = 120
-target-version = ['py37', 'py38', 'py39', 'py310']
+target-version = ['py311', 'py312']
 include = '\.pyi?$'
 exclude = '''
 (
@@ -23,3 +32,23 @@ exclude = '''
   | monai/_version.py
 )
 '''
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "N"]
+ignore = [
+  "E203",  # whitespace before ':' (pycodestyle)
+  "N812",  # lowercase imported as non lowercase (pep8-naming)
+  "E501",  # line too long, ignored for now since notebooks wrap text and line length isn't normally a concern
+  "N801",  # class name case
+  "N802",  # function name case
+  "N806",  # variable case
+  "N817",  # import case
+  "E741"   # Ambiguous variable name
+]
+fixable = ["ALL"]
+
+[tool.ruff.format]
+line-ending = "auto"
